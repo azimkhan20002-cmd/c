@@ -1,0 +1,121 @@
+// OpenClaw Gateway configuration
+//
+// Install to: ~/.openclaw/openclaw.json
+//   Windows (native):  %USERPROFILE%\.openclaw\openclaw.json
+//   WSL2 / Linux / macOS:  ~/.openclaw/openclaw.json
+//
+// Format is JSON5: comments and trailing commas are allowed.
+// Every field is optional — safe defaults apply for anything omitted.
+// The Gateway watches this file and hot-reloads most changes. Gateway-level
+// changes (port, auth, TLS) restart the Gateway automatically.
+//
+// Secrets are NOT stored here. ${VAR} references resolve from ~/.openclaw/.env
+// (see .env.example next to this file).
+{
+  agents: {
+    defaults: {
+      workspace: "~/.openclaw/workspace",
+
+      // Model IDs below are taken from the OpenClaw docs' own examples.
+      // Confirm what your install actually offers in the dashboard's Models
+      // tab before relying on them, and bump these to whatever you prefer.
+      model: {
+        primary: "anthropic/claude-sonnet-4-6",
+        fallbacks: [],
+      },
+
+      // How much of the model's reasoning effort to spend by default.
+      // off | minimal | low | medium | high | xhigh | adaptive | max | ultra
+      thinkingDefault: "medium",
+
+      // Elevated (host-level) actions are off until you deliberately opt in.
+      // off | on | ask | full
+      elevatedDefault: "off",
+
+      // Sandboxing. Left off so a fresh install starts cleanly — the Docker
+      // backend needs Docker Desktop (or a Docker daemon in WSL2) running,
+      // and an unavailable backend will stop the agent from starting.
+      //
+      // Once Docker is up, switch to:
+      //   "non-main" — sandbox every agent except the default one
+      //   "all"      — sandbox every agent, including the default one
+      sandbox: { mode: "off" },
+
+      // Set this so timestamps in message envelopes match your wall clock.
+      userTimezone: "UTC",
+    },
+
+    entries: {
+      main: {
+        default: true,
+        identity: {
+          name: "Clawd",
+          theme: "helpful assistant",
+          emoji: "🦞",
+        },
+      },
+    },
+  },
+
+  // Session isolation. "per-channel-peer" gives each person who messages the
+  // bot their own conversation context instead of one shared thread.
+  session: {
+    dmScope: "per-channel-peer",
+  },
+
+  messages: {
+    visibleReplies: "automatic",
+    groupChat: {
+      visibleReplies: "message_tool",
+      unmentionedInbound: "room_event",
+    },
+  },
+
+  // ---------------------------------------------------------------------
+  // Channels
+  //
+  // All of these are locked down by default: nothing is enabled, and every
+  // channel uses an allowlist so only IDs you list can talk to the agent.
+  // Enable the one you actually use and put your own ID in allowFrom.
+  // ---------------------------------------------------------------------
+  channels: {
+    whatsapp: {
+      enabled: false,
+      dmPolicy: "allowlist",
+      allowFrom: [
+        // Your number in full international format, e.g. "+15555550123"
+      ],
+      groups: {
+        // In any group, only respond when explicitly mentioned.
+        "*": { requireMention: true },
+      },
+    },
+
+    telegram: {
+      enabled: false,
+      botToken: "${TELEGRAM_BOT_TOKEN}",
+      dmPolicy: "allowlist",
+      allowFrom: [
+        // Your numeric Telegram user ID, e.g. "123456789"
+      ],
+    },
+
+    discord: {
+      enabled: false,
+      token: "${DISCORD_BOT_TOKEN}",
+      dmPolicy: "allowlist",
+      allowFrom: [
+        // Your Discord user ID (snowflake), e.g. "123456789012345678"
+      ],
+    },
+  },
+
+  auth: {
+    profiles: {
+      "anthropic:api": { provider: "anthropic", mode: "api_key" },
+    },
+    order: {
+      anthropic: ["anthropic:api"],
+    },
+  },
+}
