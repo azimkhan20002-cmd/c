@@ -1,0 +1,15 @@
+/* Base: document defaults so anything built with the kit starts on Apple's ground. */
+html {
+  font-family: var(--font-text);
+  color: var(--label);
+  background: var(--system-background);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+[class*='cl-'],
+[class*='cl-']::before,
+[class*='cl-']::after {
+  box-sizing: border-box;
+}

@@ -1,0 +1,47 @@
+{
+  "shape": "package",
+  "pkg": "@clawd/ui",
+  "globalName": "ClawdUI",
+  "buildCmd": "npm run build",
+  "cssEntry": "dist/styles.css",
+  "docsDir": "docs",
+  "dtsPropsFor": {
+    "Icon": "/** Which glyph to draw. */\nname: 'chevron.right' | 'chevron.left' | 'chevron.down' | 'checkmark' | 'plus' | 'xmark' | 'xmark.circle.fill' | 'magnifyingglass' | 'house.fill' | 'square.grid.2x2.fill' | 'person.crop.circle' | 'heart.fill' | 'star.fill' | 'bell.fill' | 'bolt.fill' | 'moon.fill' | 'wifi' | 'gearshape.fill' | 'play.fill' | 'music.note' | 'bag' | 'battery.100' | 'cellularbars';\n/** Width and height in px. Defaults to 22, the size of a glyph next to 17px body text. */\nsize?: number;\n/** Stroke width for outline glyphs, in 24-unit viewBox units. Defaults to 2 (regular); 2.6 reads as semibold. */\nweight?: number;\n/** Any CSS colour, or a colour token name such as \"system-blue\". Defaults to currentColor. */\ncolor?: string;\n/** Accessible label. Without it the icon is decorative (aria-hidden). */\ntitle?: string;\nclassName?: string;\nstyle?: CSSProperties;",
+    "Button": "/** The iOS 15+ button style: \"filled\" (the one prominent action), \"tinted\", \"gray\", \"plain\"; or apple.com's pills: \"web\" (f */\nvariant?: \"filled\" | \"tinted\" | \"gray\" | \"plain\" | \"web\" | \"web-outline\";\n/** Control size. \"large\" is the full-width call to action; \"small\" sits in toolbars and rows. */\nsize?: \"small\" | \"medium\" | \"large\";\n/** \"destructive\" tints the button systemRed. */\nrole?: \"default\" | \"destructive\";\n/** \"capsule\" rounds the ends fully. The web variants are always capsules. */\nshape?: \"rounded\" | \"capsule\";\n/** Stretch to the container's width. */\nfullWidth?: boolean;\n/** A leading glyph. */\nicon?: 'chevron.right' | 'chevron.left' | 'chevron.down' | 'checkmark' | 'plus' | 'xmark' | 'xmark.circle.fill' | 'magnifyingglass' | 'house.fill' | 'square.grid.2x2.fill' | 'person.crop.circle' | 'heart.fill' | 'star.fill' | 'bell.fill' | 'bolt.fill' | 'moon.fill' | 'wifi' | 'gearshape.fill' | 'play.fill' | 'music.note' | 'bag' | 'battery.100' | 'cellularbars';\n/** Called when the button is pressed. */\nonClick?: MouseEventHandler<HTMLButtonElement>;\n/** Dims the button to 30% and ignores presses. */\ndisabled?: boolean;\n/** The form behaviour. Defaults to \"button\". */\ntype?: \"button\" | \"submit\" | \"reset\";\n/** Accessible name, needed when the button shows only an icon. */\n\"aria-label\"?: string;\nchildren?: React.ReactNode;\nclassName?: string;\nid?: string;\nstyle?: CSSProperties;",
+    "ListRow": "/** The row's main text. */\ntitle: React.ReactNode;\n/** A second line in secondary-label. */\nsubtitle?: React.ReactNode;\n/** Trailing value in secondary-label, e.g. the current Wi-Fi network. */\nvalue?: React.ReactNode;\n/** A leading glyph shown white on a 29px rounded colour square, as in Settings. */\nicon?: 'chevron.right' | 'chevron.left' | 'chevron.down' | 'checkmark' | 'plus' | 'xmark' | 'xmark.circle.fill' | 'magnifyingglass' | 'house.fill' | 'square.grid.2x2.fill' | 'person.crop.circle' | 'heart.fill' | 'star.fill' | 'bell.fill' | 'bolt.fill' | 'moon.fill' | 'wifi' | 'gearshape.fill' | 'play.fill' | 'music.note' | 'bag' | 'battery.100' | 'cellularbars';\n/** The icon square's colour token. Defaults to \"system-gray\". */\niconColor?: string;\n/** Trailing accessory: \"chevron\" (drills in), \"checkmark\" (the selected option), \"none\", or any node, typically a Toggle. */\naccessory?: React.ReactNode;\n/** \"tint\" colours the title blue (an action row); \"destructive\" red. */\ntone?: \"default\" | \"destructive\" | \"tint\";\n/** Centre the title, as for a lone action like \"Sign Out\". */\ncentered?: boolean;\n/** Makes the row a button. */\nonClick?: () => void;\n/** Makes the row a link. */\nhref?: string;\nclassName?: string;",
+    "TabBarItem": "/** The tab's glyph. */\nicon: 'chevron.right' | 'chevron.left' | 'chevron.down' | 'checkmark' | 'plus' | 'xmark' | 'xmark.circle.fill' | 'magnifyingglass' | 'house.fill' | 'square.grid.2x2.fill' | 'person.crop.circle' | 'heart.fill' | 'star.fill' | 'bell.fill' | 'bolt.fill' | 'moon.fill' | 'wifi' | 'gearshape.fill' | 'play.fill' | 'music.note' | 'bag' | 'battery.100' | 'cellularbars';\n/** The tab's short label. */\nlabel: string;\n/** The current tab: tinted systemBlue. */\nselected?: boolean;\n/** A red badge, e.g. an unread count. */\nbadge?: React.ReactNode;\nonClick?: () => void;",
+    "Text": "/** The type style. Defaults to \"body\". */\nvariant?: 'large-title' | 'title-1' | 'title-2' | 'title-3' | 'headline' | 'body' | 'callout' | 'subheadline' | 'footnote' | 'caption-1' | 'caption-2' | 'tab-label' | 'mac-large-title' | 'mac-title-1' | 'mac-title-2' | 'mac-title-3' | 'mac-headline' | 'mac-body' | 'mac-callout' | 'mac-subheadline' | 'mac-footnote' | 'mac-caption' | 'web-hero' | 'web-headline' | 'web-tile-headline' | 'web-subhead' | 'web-intro' | 'web-body' | 'web-caption';\n/** A colour token. Defaults to inheriting the surrounding colour. */\ncolor?: \"label\" | \"secondary-label\" | \"tertiary-label\" | \"link\" | \"web-ink\" | \"web-ink-secondary\" | \"web-link\" | \"system-blue\" | \"system-red\" | \"system-green\" | \"system-orange\";\n/** Override the weight, e.g. 700 for the bold large title. */\nweight?: 400 | 500 | 600 | 700 | 800;\n/** Text alignment. */\nalign?: \"start\" | \"center\" | \"end\";\n/** The element to render. Headline-sized variants default to h1\u2013h4, everything else to p. */\nas?: \"label\" | \"h1\" | \"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\" | \"p\" | \"span\" | \"div\" | \"li\";\nchildren?: React.ReactNode;\nclassName?: string;\nid?: string;\nstyle?: CSSProperties;"
+  },
+  "guidelinesGlob": [
+    "docs/guides/**/*.md"
+  ],
+  "runtimeFontPrefixes": [
+    "SF Pro",
+    "New York"
+  ],
+  "overrides": {
+    "Screen": {
+      "cardMode": "single",
+      "primaryStory": "SettingsScreen",
+      "viewport": "440x900"
+    },
+    "NavigationBar": {
+      "cardMode": "column"
+    },
+    "TabBar": {
+      "cardMode": "column"
+    },
+    "GlobalNav": {
+      "cardMode": "column",
+      "viewport": "1100x300"
+    },
+    "ProductTile": {
+      "cardMode": "column",
+      "viewport": "1000x900"
+    },
+    "SearchField": {
+      "cardMode": "column"
+    }
+  },
+  "readmeHeader": ".design-sync/conventions.md"
+}
